@@ -13,9 +13,9 @@ S²-MAS 将家庭画像、学习型决策模型与金融账本连接起来。模
 - **YN-421m-mlx 准确率 74.554%、题目宏平均 F1 38.375%**，共同测试包含 240,458 条记录。
 - **1,060 户家庭消费实验**集中呈现 4B/9B 独立决策、完全理性基准、带建议变体、分组 MAE、未来信息输入测试及消费—现金配对变化。独立 9B 的全年 MAE 比确定性理性基准低 3.42%，预测总体均值同时比观测值低 19.7%。
 
-[最新完整论文](paper/S2_MAS_Paper.pdf) · [投稿源码包](https://github.com/KataDavidXD/s2-mas/releases/download/paper-2026-11-21/S2_MAS_arXiv_2026-11-21_source.zip) · [LaTeX 与论文图](paper/) · [聚合结果](paper/source_data/) · [English](README.md)
+**当前工作论文** · [How Well Can S²-MAS Simulate Millions of Household Decisions, and at What Cost?](paper/S2_MAS_Paper.pdf) · [完整源码包](paper/S2_MAS_Working_Paper_source.zip) · [LaTeX 与论文图](paper/) · [本稿汇总数据](paper/data/) · [English](README.md)
 
-论文修订版 · 2026 年 11 月 21 日 · 55 页 · 正文 13 图、补充 8 图 · [arXiv:2610.27746](https://arxiv.org/abs/2610.27746)。
+工作论文于 2026 年 12 月 1 日更新，共 10 页。11 月的框架论文见 [arXiv v6](https://arxiv.org/abs/2610.27746v6)。
 
 ![框架](paper/figures/F1.png)
 

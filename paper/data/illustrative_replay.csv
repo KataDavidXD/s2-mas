@@ -1,0 +1,5 @@
+plan,month,opening_cash,income,spending,repayment,closing_cash,opening_debt,closing_debt
+A,1,1200,700,600,300,1000,600,300
+A,2,1000,700,600,300,800,300,0
+B,1,1200,700,700,100,1100,600,500
+B,2,1100,700,600,100,1100,500,400

@@ -1,0 +1,59 @@
+\usepackage[a4paper,left=24mm,right=24mm,top=20mm,bottom=22mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[ItalicFont=texgyretermes-italic.otf,BoldFont=texgyretermes-bold.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[ItalicFont=texgyreheros-italic.otf,BoldFont=texgyreheros-bold.otf,BoldItalicFont=texgyreheros-bolditalic.otf]
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,graphicx,caption,xcolor,hyperref,placeins,float}
+\definecolor{ink}{HTML}{172D32}
+\definecolor{accent}{HTML}{176A62}
+\hypersetup{unicode,colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,pdfauthor={Yang Li and coauthors},pdftitle={\MetaTitle},pdfsubject={Household finance and heterogeneous-agent simulation},bookmarksnumbered=true}
+\urlstyle{same}
+\renewcommand{\sectionautorefname}{Section}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{1pt plus .2pt}
+\linespread{.977}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\captionsetup{labelfont={bf,sf},labelsep=period,font=small,skip=5pt,justification=raggedright,singlelinecheck=false}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\tabcolsep}{5pt}
+\setcounter{topnumber}{3}
+\renewcommand{\topfraction}{.93}
+\renewcommand{\bottomfraction}{.80}
+\renewcommand{\textfraction}{.07}
+\emergencystretch=2em
+\clubpenalty=7000 \widowpenalty=7000
+\raggedbottom
+\newcommand{\sys}{S\textsuperscript{2}-MAS}
+\newcommand{\note}[1]{\par\vspace{3pt}{\footnotesize\raggedright #1\par}}
+\newcommand{\tagg}[1]{\textsuperscript{#1}}
+\newcommand{\PaperHeader}{%
+\begin{center}\vspace*{-5pt}
+{\LARGE\bfseries\color{ink}\PaperTitle\par}\vspace{8pt}
+{\normalsize
+Yang Li\tagg{1,*}, Yike Wang\tagg{1,*}, Di Wan\tagg{1}, Chujun He\tagg{2}, Zongsi Xu\tagg{1}, Yitao Yu\tagg{1},
+Shuai Zhong\tagg{1}, Minghao Pan\tagg{10}, Quanfeng Lu\tagg{1}, Xiyu Chen\tagg{1}, Sheng Zhong\tagg{3}, Deng Binjie,
+Yichen Guo\tagg{7}, Zhenwei Guo\tagg{4}, Hou Jun\tagg{1}, Kunhan Guo\tagg{5}, Weihao Lin\tagg{2}, Tuo Zhou\tagg{1},
+Hai Liu\tagg{6}, Chenwei Wu\tagg{8}, Jianyuan Zhong\tagg{9}, Xilin Dai\tagg{9} and Ye Luo\tagg{1,11,\dag}\par}
+\vspace{4pt}{\small 1 December 2026\quad$\cdot$\quad Author affiliations appear at the end of the paper.}\end{center}}
+\newcommand{\AuthorAffiliations}{\section*{Author affiliations}
+{\small \noindent
+\tagg{1}The University of Hong Kong.
+\tagg{2}Faculty of Business and Economics, The University of Hong Kong.
+\tagg{3}HKU Business School Shenzhen Research Institutes, The University of Hong Kong.
+\tagg{4}Risk Management Institute, National University of Singapore.
+\tagg{5}School of Computing and Data Science, The University of Hong Kong.
+\tagg{6}School of Artificial Intelligence, Jiangxi Science and Technology Normal University.
+\tagg{7}Nanyang Technological University.
+\tagg{8}University of Michigan, Ann Arbor.
+\tagg{9}The Chinese University of Hong Kong.
+\tagg{10}California Institute of Technology.
+\tagg{11}Shenzhen Loop Area Institute.
+\tagg{\dag}Corresponding author, Ye Luo. Research contact \href{mailto:yl9919@connect.hku.hk}{yl9919@connect.hku.hk}.\par}}
+\newcommand{\Refs}{\begin{thebibliography}{9}\small
+\bibitem{park} J. S. Park, J. C. O'Brien, C. J. Cai, M. R. Morris, P. Liang and M. S. Bernstein (2023).
+Generative agents: Interactive simulacra of human behavior. \emph{UIST}. \href{https://doi.org/10.1145/3586183.3606763}{doi:10.1145/3586183.3606763}.
+\bibitem{hank} G. Kaplan, B. Moll and G. L. Violante (2018). Monetary policy according to HANK. \emph{American Economic Review} 108, 697--743. \href{https://doi.org/10.1257/aer.20160042}{doi:10.1257/aer.20160042}.
+\bibitem{jev} D. Almeida (2026). Introducing System One Models \& Jev. \emph{TypeSafe AI}. \href{https://typesafe.ai/blog/introducing-system-one-models-and-jev}{Technical introduction}.
+\bibitem{scores} T. Gneiting and A. E. Raftery (2007). Strictly proper scoring rules, prediction, and estimation. \emph{Journal of the American Statistical Association} 102, 359--378. \href{https://doi.org/10.1198/016214506000001437}{doi:10.1198/016214506000001437}.
+\bibitem{guo} C. Guo, G. Pleiss, Y. Sun and K. Q. Weinberger (2017). On calibration of modern neural networks. \emph{ICML}, 1321--1330. \href{https://proceedings.mlr.press/v70/guo17a.html}{Proceedings}.
+\end{thebibliography}}

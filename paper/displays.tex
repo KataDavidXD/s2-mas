@@ -1,0 +1,44 @@
+\newcommand{\CreditTable}{%
+\begin{table}[htbp]\centering\small
+\caption{Credit availability under a temporary income shock. Each entry gives the mean within-household difference in CNY and its 95\% reference interval.}\label{tab:credit}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}\toprule
+Monthly income & Cash cover & Households & 16-month consumption & Closing cash\\\midrule
+Below 10,000 & $<1$ month & 430,086 & $-43$ [$-44$, $-41$] & $+42$ [$+41$, $+43$]\\
+             & $\geq1$ month & 762,446 & $-221$ [$-227$, $-215$] & $+222$ [$+216$, $+228$]\\
+10,000 or more & $<1$ month & 228,117 & $-234$ [$-244$, $-224$] & $+223$ [$+213$, $+234$]\\
+             & $\geq1$ month & 579,351 & $-600$ [$-613$, $-586$] & $+663$ [$+651$, $+676$]\\
+\midrule All households & & 2,000,000 & $-294$ [$-298$, $-289$] & $+311$ [$+307$, $+316$]\\\bottomrule
+\end{tabular*}
+\note{Income and cash cover are assigned before either choice. Cash cover divides opening cash by monthly essential spending plus scheduled payments on opening debt. Differences are available minus unavailable. Amounts and interval endpoints are independently rounded to whole yuan.}
+\end{table}}
+\newcommand{\PurchaseTable}{%
+\begin{table}[htbp]\centering\small
+\caption{A larger purchase goal with a matching credit limit. Means and 95\% reference intervals show the joint change from CNY 20,000 to 30,000.}\label{tab:purchase}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}\toprule
+Annual income & Opening debt & Households & 12-month consumption & Closing cash\\\midrule
+Below 100,000 & None & 4,917,403 & $+1,908$ [1,902, 1,914] & $-580$ [$-582$, $-577$]\\
+ & Positive & 916,042 & $+2,556$ [2,540, 2,573] & $-406$ [$-410$, $-401$]\\
+100,000 or more & None & 1,857,388 & $+2,839$ [2,827, 2,851] & $-1,208$ [$-1,214$, $-1,203$]\\
+ & Positive & 1,439,813 & $+3,811$ [3,795, 3,827] & $-1,259$ [$-1,266$, $-1,253$]\\
+\midrule Full panel & & 12,000,000 & $+2,887$ [2,882, 2,892] & $-929$ [$-931$, $-927$]\\\bottomrule
+\end{tabular*}
+\note{CNY per household. The four measured cells cover 9,130,646 households. The full-panel row includes another 2,869,354 with an unclassified income or debt band. Cell means use household counts and the within-household differences in both conditions.}
+\end{table}}
+\newcommand{\ForecastTable}{%
+\begin{table}[H]\centering\small
+\caption{Annual consumption predictions on the same 1,060 households. Smaller errors and group-fit distances indicate closer agreement with observed spending.}\label{tab:forecast}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+ & MAE & RMSE & Forecast SD & Income fit & Wealth fit\\\midrule
+Carry forward prior consumption & 52,421 & 138,162 & --- & --- & ---\\
+Same-menu optimizer & 53,128 & 139,410 & 81,021 & 0.193 & 0.071\\
+Standalone 421M & 72,430 & 173,019 & 146,568 & 0.233 & 0.171\\
+Standalone 4B & 53,990 & 136,065 & 69,446 & 0.165 & 0.085\\
+Standalone 9B & 51,312 & 135,019 & 63,208 & 0.207 & 0.167\\
+9B with optimizer advice & 53,104 & 139,385 & 80,989 & 0.191 & 0.071\\\bottomrule
+\end{tabular*}
+\note{The dynamic rules use the same deterministic specification. MAE, RMSE and the cross-household, weighted standard deviation (SD) of predictions are in CNY. Group fit is the weighted root mean square of the three tertile mean log errors. Dashes denote measures unavailable for the carry-forward reference.}
+\end{table}}
+\newcommand{\ScaleFigure}{\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{scale.pdf}
+\caption{How panel size changes precision and coverage. (a) Root mean squared (RMS) error of mean 16-month consumption differences relative to the complete two-million-household panel, over 200 random draws per size. The dashed line gives the finite-population standard error. (b) Fraction of represented joint financial states in nested draws from a separate ten-million-profile bank. A rare state has frequency at most one in 100,000 among profiles with all four financial fields known. Horizontal positions index the displayed sample sizes.}\label{fig:scale}\end{figure}}
+\newcommand{\ForecastFigure}{\begin{figure}[H]\centering\includegraphics[width=.94\linewidth]{forecast.pdf}
+\caption{Where the annual forecast improves. Each point subtracts the same-menu optimizer's mean absolute error (MAE) from the learned rule's MAE in the same income or net-wealth tertile. Negative values favor the learned rule. The group estimates are descriptive point differences under common household weights.}\label{fig:forecast}\end{figure}}
