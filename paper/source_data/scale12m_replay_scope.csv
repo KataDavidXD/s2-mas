@@ -1,0 +1,3 @@
+analysis_segment,gpu,work_units,households,logical_choices,ledger_months_per_choice,service_batch_limit
+recorded original outcome,NVIDIA A100,852,4260000,8520000,12,16
+replayed choice and ledger,NVIDIA RTX 4090 D,1548,7740000,15480000,12,1

@@ -69,9 +69,9 @@ def consumption_panel(ax, rows, *, age=False, overall):
     y = np.arange(len(rows))[::-1]
     labels = [row['level_label'] if age else INCOME_LABELS[row['level']] for row in rows]
     if age:
-        labels = ['65+ (2.36M)' if row['level'] == '65_plus' else label
+        labels = [f"65+ ({int(row['n']) / 1_000_000:.2f}M)" if row['level'] == '65_plus' else label
                   for row, label in zip(rows, labels)]
-    ax.set(ylim=(-.55, len(rows) - .45), xlim=(-.30, 10.8),
+    ax.set(ylim=(-.55, len(rows) - .45), xlim=(min(-.30, float(low.min()) * 1.1), max(10.8, float(high.max()) * 1.15)),
            yticks=y, yticklabels=labels, xticks=[0, 2, 4, 6, 8, 10],
            xlabel='Δ total consumption (kCNY/household)')
     ax.tick_params(axis='both', labelsize=7.3, length=2.5, width=.6)
@@ -142,7 +142,8 @@ def render(data_dir: Path, output_dir: Path, qa_dir: Path | None = None):
     for xi, val, top in zip(x, consumption, debt + cash):
         c.annotate(number_k(val), (xi, top), xytext=(0, 4), textcoords='offset points',
                    ha='center', va='bottom', fontsize=7.4, color=INK)
-    c.set(xlim=(-.65, len(funding) - .35), ylim=(-.5, 7.05),
+    c.set(xlim=(-.65, len(funding) - .35),
+           ylim=(min(-.5, float(interest.min()) * 1.1), max(7.05, float((debt + cash).max()) * 1.08)),
            xticks=x, xticklabels=[INCOME_LABELS[row['income_level']] for row in funding],
            yticks=[0, 2, 4, 6], xlabel='Annual household income (kCNY)',
            ylabel='Contribution to Δ consumption\n(kCNY/household)')
@@ -159,7 +160,7 @@ def render(data_dir: Path, output_dir: Path, qa_dir: Path | None = None):
               handletextpad=.5, borderaxespad=0)
     c.text(1, 1.28, 'ΔC = Δdebt − Δcash − Δinterest', transform=c.transAxes,
            fontsize=7.6, ha='right', va='bottom', color=MUTED)
-    fig.text(.13, .025, 'Paired means; short bars: mean ± 1.96 SE. Dashed: cohort mean (2,887.18 CNY).',
+    fig.text(.13, .025, f'Bars show mean ± 1.96 SE. Dashed line at the cohort mean ({overall * 1000:,.2f} CNY).',
              fontsize=7.1, color=MUTED, ha='left', va='bottom')
     fig.canvas.draw()
     renderer = fig.canvas.get_renderer()

@@ -80,7 +80,7 @@ def funding(data_dir, output_dir, qa_dir):
     b = fig.add_subplot(grid[1])
     for ax in [a, b]:
         axes_style(ax)
-    a.set_xlim(-1250, 3250)
+    a.set_xlim(min(-1250, float(min(values)) * 1.15), max(3250, float(max(values)) * 1.10))
     a.set_ylim(-.6, 7.65)
     a.set_xticks([-1000, 0, 1000, 2000, 3000])
     a.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{x:,.0f}".replace("-", "−")))
@@ -95,7 +95,8 @@ def funding(data_dir, output_dir, qa_dir):
         a.plot(float(value), y, "o", ms=5 if name == "Total consumption" else 4, color=color)
         a.text(1.27, y, f"{value:+,.2f}".replace("-", "−"), transform=a.get_yaxis_transform(),
                ha="right", va="center", fontsize=8.8, clip_on=False)
-    b.set_xlim(16, 20)
+    b.set_xlim(min(16, float(risk["baseline_mean"]) - 0.5, float(risk["intervention_mean"]) - 0.5),
+               max(20, float(risk["baseline_mean"]) + 0.5, float(risk["intervention_mean"]) + 0.5))
     b.set_ylim(-.53, 1.49)
     b.set_xticks([16, 17, 18, 19, 20])
     b.set_xlabel("Households with a default (%)", labelpad=5)
