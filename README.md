@@ -13,7 +13,9 @@ S²-MAS combines a reusable population resource, learned decision policies and e
 - **74.554% accuracy and 38.375% question-macro F1** for YN-421m-mlx on the 240,458-record common consumer-choice test.
 - **1,060-household consumption experiment:** standalone 4B/9B policies, fully rational benchmarks, advice variants, group MAE, information-timing interventions and paired consumption–cash responses. Standalone 9B's annual MAE is 3.42% lower than the deterministic rational benchmark's, while its population mean is 19.7% below observed consumption.
 
-**Current paper** · [How Well Can S²-MAS Simulate Millions of Household Decisions, and at What Cost?](paper/S2_MAS_Paper.pdf) · [Editable source](paper/S2_MAS_Working_Paper_source.zip) · [LaTeX and figures](paper/) · [Aggregate results](paper/data/) · [中文](README_ZH.md)
+**2 December 2026 replay revision** · [Full manuscript, working paper and source packages](https://github.com/KataDavidXD/s2-mas/releases/tag/paper-2026-12-02-4090d) · [Revised purchase-funding aggregates](https://github.com/KataDavidXD/s2-mas/tree/paper-2026-12-02-4090d/paper/source_data)
+
+**1 December working paper** · [How Well Can S²-MAS Simulate Millions of Household Decisions, and at What Cost?](paper/S2_MAS_Paper.pdf) · [Editable source](paper/S2_MAS_Working_Paper_source.zip) · [LaTeX and figures](paper/) · [Aggregate results](paper/data/) · [中文](README_ZH.md)
 
 Working paper · 1 December 2026 · 10 pages. The earlier framework manuscript is available as [arXiv v6](https://arxiv.org/abs/2610.27746v6).
 

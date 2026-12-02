@@ -1,5 +1,7 @@
 # S²-MAS working paper
 
+[2 December 2026 replay revision with both manuscript formats](https://github.com/KataDavidXD/s2-mas/releases/tag/paper-2026-12-02-4090d) · [Updated purchase-funding aggregates](https://github.com/KataDavidXD/s2-mas/tree/paper-2026-12-02-4090d/paper/source_data)
+
 **How Well Can S²-MAS Simulate Millions of Household Decisions, and at What Cost?**
 
 1 December 2026 · 10 pages, including appendices and references.
