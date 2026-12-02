@@ -1,0 +1,102 @@
+% !TEX program = xelatex
+\documentclass[11pt]{article}
+\def\MetaTitle{How Well Can S²-MAS Simulate Millions of Household Decisions, and at What Cost?}
+\def\PaperTitle{How Well Can S²-MAS Simulate Millions of Household Decisions, and at What Cost?}
+\input{layout}
+\input{displays}
+\begin{document}
+\PaperHeader
+\begin{abstract}\noindent
+Simulating more households can reveal differences hidden by average spending, but every additional decision costs compute and repeats any errors shared by the model. We study both limits in \sys{}. Across 200 draws from a two-million-household credit experiment, samples of 1,000 households recovered the direction of the income-by-reserves interaction 152 times. Samples of 10,000 recovered it 199 times. On financial answers from held-out respondents, a specialized 421M model reached 74.55\% accuracy, compared with 60.18\% for its base and 71.77\% for the question-specific majority. The original 14-GPU purchase experiment completed 24 million choices and 288 million monthly account updates in just under four hours. After 7.74 million household pairs were rescored on RTX 4090 D hardware, the larger purchase goal and matching credit limit raised twelve-month spending by CNY 2,887 per household. The accounts show why finer comparisons matter. In one exploratory group, households spent more and kept more cash on average by repaying less existing debt. A separate 9B model predicted observed annual spending with lower mean absolute error than a HANK-style household optimizer, yet the two predicted opposite spending responses to higher income.
+\end{abstract}
+
+\section{How many households does the decision require?}
+A missed paycheck puts different households under different pressure. A family with cash on hand can keep spending. One with payments due may postpone a purchase or leave a bill unpaid. A lender who wants to know which households can bridge the shock needs enough cases at each combination of income and reserves. Even a precise average over the whole population gives little guidance for a group represented by only a few households.
+
+Adding households poses two problems. First, a base language model can give the same plausible answer to households facing different constraints. Millions of calls can then produce a precise estimate of a shared mistake. Second, each household needs a choice under every menu. Twelve million households facing two offers require 24 million decisions before their accounts have been settled. We examine both the accuracy of the decision rule and the computational cost of using it at that scale.
+
+Our approach connects the role of liquid resources in heterogeneous-agent New Keynesian (HANK) models~\cite{hank} with the use of individual descriptions in generative agents~\cite{park}. We train a compact 421M model to score named financial alternatives in one call and give the proposed choice to a rule-based ledger. Paired menus hold each household's opening position and income path fixed. Repeated draws show when a group difference becomes measurable. The 421M model serves the credit and purchase panels. The ETF experiment uses a 4B model to measure preferences near an investment minimum. Finally, observed annual consumption provides a common target for learned rules and an economic optimizer.
+\subsection{Precision and coverage improve at different rates}
+We drew complete household pairs from the two-million-household credit panel. Each household retained its recorded actions under both menus. The target was the panel's mean 16-month consumption difference of $-293.76$ yuan. In 200 repeated draws the root mean squared error was 104.36 yuan at 1,000 households, 34.59 at 10,000, 9.80 at 100,000 and 4.27 at 500,000. The realized errors track the finite-population sampling formula (Figure~\ref{fig:scale}a). The target here is known because we can read the outcome for every simulated pair.
+
+The ten-million-profile sampling bank gives a second scale curve. A joint state records income, spending, financial assets and debt in bands. At 100,000 profiles a draw already covered 786 of 1,026 known states, but only 57 of the 271 rare states. At one million the corresponding counts were 956 and 201. The actual two-million-household credit panel covered 983 and 228. One draw at each size describes coverage of this bank, and a represented cell may still have too few cases for a useful estimate (Figure~\ref{fig:scale}b). The wider \sys{} resource holds 500 million constructed personas. Each result below uses the households actually run in its experiment.
+
+The same draws test how often a smaller experiment would detect a difference between groups. The full-panel closing-cash interaction was CNY 259.75. The difference between the groups above and below one month of cash cover was larger at higher income (Table~\ref{tab:credit}). The root mean squared error for this interaction was CNY 384, 121, 41 and 16 at the four sample sizes, respectively. At 1,000 households, 152 of 200 draws recovered its positive sign. At 10,000, 199 did, and at 100,000 and 500,000 all 200 did. The same households can provide a precise mean well before they provide a precise contrast across four groups.
+
+\ScaleFigure
+
+\section{How accurate are the decisions, and what does it cost to run them?}
+More calls repeat a model's systematic errors along with its accurate predictions. We therefore measured performance on held-out respondents before examining the financial scenarios. On a shared test of 240,458 answers, base Laya correctly predicted 60.18\%, a training-set majority rule for each question 71.77\%, and the adapted 421M model 74.55\%. The standard deviation of accuracy over 119 equally weighted question versions was 33.52 points for the base and 20.72 for the adapted model. Within this test the adapted model reached 89.34\% accuracy on saving and credit behavior and 59.71\% on risk and investment attitudes. The across-question standard deviation is dispersion in \emph{accuracy}. Behavioral dispersion concerns how choices or spending vary across households facing the same task. We track both, since a policy can score well on frequent answers while assigning the same plan across an entire group.
+
+Each financial condition adds a model call, so inference time compounds across the panel. A one-shot decision model of the kind exemplified by Jev~\cite{jev} scores named alternatives in a single request. YN-mini trains this interface on financial decisions using supervised choice prediction and a continuation stage with probability-based rewards. Relative to hosted Jev, its held-out gain was 9.30 accuracy points [9.06, 9.52], while its gain in question-macro F1 was 0.90 points [0.54, 1.28]. The smaller F1 gain matters when infrequent answers carry different financial consequences. A separate single-request comparison timed a local 322M model at 9.10 ms per choice and hosted Jev at 206.77 ms, including the network trip. The original purchase run used a different 421M checkpoint and a larger workload. On eight H100 and six A100 GPUs, 24 million choices and 288 million monthly account updates took 14,357 seconds, or 1,672 choices per elapsed second including preparation and accounting. The hardware, training times and timing protocols appear in Appendix~\ref{app:engine}. A monetary comparison would also require matched service and hardware prices.
+
+\section{A preference score can select an infeasible transaction}
+An investor whose available cash falls below a required minimum cannot execute the purchase. In the lowest-funds group facing the higher minimum, a 27B comparison policy still assigned 0.68\% probability to equity ETFs. An eligibility rule makes the consequence of this failure explicit. A preference experiment may retain the model's probability for analysis. A transaction experiment must exclude an ineligible trade or record it as unexecuted before changing the cash balance.
+
+In \sys{}, the policy proposes a plan and the financial environment owns the ledger. If $a$ is the chosen plan and $s_t$ the current state, the contract defines a feasible action or settlement and the transition to $s_{t+1}$. At settlement, cash reflects receipts, executed spending and payments actually made. Unmet spending and arrears remain visible. The same interface can enforce a statutory product restriction when the scenario specifies the relevant rule, affected product and effective date. The household ledgers enforce budgets, payment dates and arrears definitions. The ETF exercise presents the minimum in the choice task and ends at scoring.
+
+A rule can make execution repeatable while leaving a behavioral error intact. In a lightweight implementation, the same service reproduced all 2,000 choices and 32,000 monthly ledger records of the original executor on 1,000 paired households. In the revised purchase results, all 2,364,307 households with a decision maker aged at least 65 deferred under both conditions. That concentration survived income standardization. It is a prediction about older households that would require observations of comparable purchases.
+
+\section{What Does the Average Household Hide?}
+\subsection{Cash preservation during a temporary loss of income}
+Two million households each faced the same three-month, 20\% income loss twice. One menu omitted a new credit line. The other offered CNY 20,000 on stated installment terms. Both realized cash-management plans in this panel were self-financed. Relative to the restricted menu, spending fell by CNY 293.76 over 16 months and payments on opening debt fell by 17.74, leaving 311.50 more cash. The cash buffer mattered for a specific event. The expanded menu avoided a zero month-end cash balance for 62,326 households and introduced one for 10,217.
+
+\CreditTable
+
+For households in the lower monthly-income band, the closing-cash gain averaged CNY 42 with less than a month of initial cover and 222 with at least a month (Table~\ref{tab:credit}). In the higher-income band those means were 223 and 663. The corresponding interaction was $+259.75$ yuan [242.51, 276.99]. Each interval in Tables~\ref{tab:credit} and~\ref{tab:purchase} describes the sampling variation of within-household differences under a fixed policy and scenario. It does not quantify uncertainty about the policy's fit to real households.
+
+The larger panel also supports finer splits. Among 43,749 households with assigned monthly income of at least CNY 20,000 and one to less than three months of opening cash cover, shock-period spending rose by 125.64 yuan [97.50, 153.78], full-period spending by 113.46 [63.03, 163.88], and closing cash by 224.56 [186.45, 262.68]. This exploratory starting-state group turns a negative pooled spending response into a positive one. This group ended with CNY 338.02 more opening debt still outstanding [312.33, 363.70]. The extra spending and closing cash were financed by lower repayments. In this same group, 1,001 households newly reached zero cash while 491 avoided it. A higher mean end balance therefore has a different interpretation from protection against ever running out of cash.
+
+\subsection{The payment channel behind a larger purchase}
+In a separate experiment, 12 million households faced a CNY 20,000 purchase goal and matching credit limit, then a counterfactual with both set to 30,000. Households could defer or finance half or all of the purchase at an annual rate of 5\% over 24 months. Each condition generated one decision and twelve months of accounts. Total consumption rose by CNY 2,887.23 per household [2,882.41, 2,892.05]. Initial purchases rose by CNY 2,891.02 and routine spending fell by 3.79. Households ended the year with CNY 928.77 less cash and 2,072.49 more debt. They paid CNY 932.56 more toward debt and accrued 114.03 more interest.
+
+\PurchaseTable
+
+The four cells in Table~\ref{tab:purchase} compare the joint goal-and-limit change by annual income and opening debt. Positive opening debt was associated with CNY 650 more incremental spending below the income threshold and 973 more above it, a difference of 322.67 [295.84, 349.49]. This interaction is descriptive because households entered the simulation with different financial positions. The full-panel share with simulated default rose by 1.67 percentage points. Both the extra purchases and their financing cost belong in an assessment of the offer. An experiment changing only the limit would be needed to estimate a credit-supply effect.
+
+\subsection{The same investment minimum binds at different cash balances}
+For ten thousand synthetic prospective investors, the 4B policy scored six products under fifteen conditions. Summing the scores of the three equity ETFs gives the household's equity-selection probability. We compared each household with itself after changing one product term. A CNY 200 opening fee changed the household-weighted mean by $-1.415$ percentage points [$-1.433$, $-1.398$]. The investment minimum had a different pattern (Table~\ref{tab:etf}). Raising it from CNY 1,000 to 10,000 lowered the probability by 2.47 points for the group furthest below the new minimum. In the next group, whose available funds fell just short, the average change was only $-0.01$ points [$-0.021$, $-0.001$]. The distinction between a near-zero modeled response and a binding transaction rule matters most for these households.
+
+\begin{table}[htbp]\centering\small
+\caption{Two product terms for investors with different starting funds. Entries are mean within-household changes in the 4B model's equity-ETF probability, in percentage points.}\label{tab:etf}
+\begin{tabular*}{.9\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+Starting funds band & Households & CNY 200 fee & CNY 10,000 minimum\\\midrule
+Lowest, below minimum & 3,000 & $-1.24$ & $-2.47$\\
+Second, below minimum & 2,600 & $-1.41$ & $-0.01$\\
+Middle, above minimum & 2,400 & $-1.59$ & $+0.30$\\
+Fourth, above minimum & 1,200 & $-1.76$ & $+0.14$\\
+Highest, above minimum & 800 & $-1.96$ & $+0.18$\\\midrule
+Full panel & 10,000 & $-1.42$ & $-0.94$\\\bottomrule
+\end{tabular*}
+\note{Each column compares its stated term with the common baseline. Counts are unweighted. The full-panel mean uses the experiment's household weights. The reported household-clustered 95\% interval for the full-panel fee contrast is [$-1.433$, $-1.398$]. The five rows describe the observed model responses in the assigned funds bands. A joint interval for their between-band differences is unavailable.}
+\end{table}
+
+A separate task asks whether ETF holdings would be listed among the investor's main investment categories. With real-survey data as an aggregate check, the order-averaged 4B inclusion probability had absolute errors of 3.0--7.2 percentage points with household profiles and 9.0--15.3 without them. Exchanging the order of the binary alternatives changed the profiled 4B estimate by less than two points. A previous-share forecast had smaller error in the temporal comparison. These checks apply to the inclusion measure. A fee elasticity or individual purchase probability would require observations with the corresponding product terms and choice labels.
+
+\section{Comparable annual errors, different policy responses}
+\label{sec:hank}
+A common budget makes two household decision rules comparable. The matched comparison uses 1,060 households, the same opening resources, announced increase in after-tax wage income, 33 feasible consumption shares and household weights. The economic benchmark solves a deterministic consumption-saving problem. Standalone models see the same household state and alternatives. The forecast adds four simulated months to eight-twelfths of prior annual spending. The outcome is observed annual spending in real-survey data. Prices and income are taken as given. This comparison addresses the household block of a HANK model~\cite{hank}.
+
+\ForecastTable
+
+Standalone 9B had the lowest household-weighted mean absolute error in the deterministic comparison. It was CNY 1,816 below the same-menu optimizer and 1,108 below carrying prior annual consumption forward. Its group errors moved in different directions (Figure~\ref{fig:forecast}). Relative to the optimizer, MAE rose by 1,541 yuan in the low-income tertile and fell by 7,592 in the high-income tertile. Across households, the 9B forecasts had a standard deviation of 63,208 yuan, compared with 81,021 for the optimizer and 146,568 for the 421M policy. The 9B wealth-group log-fit distance was 0.167 against 0.071 for the optimizer. An improvement in average absolute error can accompany a worse fit to the wealth gradient.
+
+\ForecastFigure
+
+The two rules allocated the policy income differently. Over four months the optimizer increased consumption by CNY 249.58 per household and standalone 9B reduced it by 904.38. The model-minus-optimizer difference in the simulated spending response was about −1,154 yuan, with a 95\% interval from −1,607 to −708 yuan under paired household resampling. The difference in year-end cash was approximately $+1,154$ [709, 1,607]. These intervals compare simulated responses to the same income change. The annual forecast errors are point estimates because the retained error summaries lack paired household losses. A statistical claim of equivalent predictive reliability would require those losses and a prespecified equivalence margin.
+
+\section{Discussion}
+Scale made it possible to ask a narrower financial question. Under the same income shock, households with at least one month of cash cover retained more cash at the higher income level, and a finer starting-state group increased spending as well. Under a larger purchase offer, almost all incremental spending went to the initial transaction and the cash balance fell. Both experiments are informative about payment channels precisely because they follow spending, debt and cash together. The observed ETF-inclusion share and the annual household spending target test different features of the learned policy. Neither provides an observed counterfactual to the simulated terms.
+
+\section*{Limitations}
+Two limits determine how these results travel. First, households share the decision rule, so extra agents cannot repair a common error such as universal purchase deferral in the oldest group. Second, replay fixes the model, menu and ledger. It establishes which financial outcomes follow from an action under those terms. The retrospective forecast sample has unresolved overlap with prior model development, and the policy comparison leaves equilibrium prices and income responses outside the experiment. Larger samples sharpen conditional statements. Using them to predict a new market requires a corresponding observation at the decision and horizon of interest.
+
+\section*{Data and code availability}
+The editable source includes the aggregate analysis tables, figure data and plotting code. It also includes procedures for recomputing the financial contrasts from the retained experiment outputs. The underlying real-survey data are access-controlled. The GENESE/MAS engine remains private.
+
+\FloatBarrier
+\appendix
+\input{appendix}
+\clearpage\Refs
+\AuthorAffiliations
+\end{document}
